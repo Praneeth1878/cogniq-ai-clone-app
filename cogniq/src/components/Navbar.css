@@ -1,0 +1,115 @@
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+}
+ 
+.navbar.scrolled {
+  background: rgba(248,247,255,0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 12px 0;
+  box-shadow: 0 1px 24px rgba(108,63,245,0.09);
+}
+ 
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+ 
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+}
+ 
+.logo-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #1a1333;
+  letter-spacing: -0.3px;
+  user-select: none;
+}
+ 
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 34px;
+  align-items: center;
+}
+ 
+.nav-links a {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--dark);
+  transition: color 0.2s;
+  position: relative;
+  padding-bottom: 2px;
+}
+ 
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 2px;
+  background: var(--purple);
+  border-radius: 2px;
+  transition: width 0.25s ease;
+}
+ 
+.nav-links a:hover { color: var(--purple); }
+.nav-links a:hover::after { width: 100%; }
+ 
+.contact-btn {
+  padding: 10px 22px !important;
+  font-size: 0.88rem !important;
+  white-space: nowrap;
+}
+ 
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  margin-left: auto;
+}
+ 
+.hamburger span {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--dark);
+  border-radius: 2px;
+  transition: 0.3s;
+}
+ 
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+ 
+@media (max-width: 900px) {
+  .hamburger { display: flex; }
+  .contact-btn { display: none; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    background: white;
+    flex-direction: column;
+    padding: 24px 20px;
+    gap: 22px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+    border-top: 1px solid var(--purple-border);
+  }
+  .nav-links.open { display: flex; }
+}
+ 
+.active-link { color: var(--purple) !important; }
+.active-link::after { width: 100% !important; }

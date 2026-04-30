@@ -1,0 +1,154 @@
+.our-lab {
+  padding: 90px 0;
+  background: #ffffff;
+}
+ 
+/* ── Header: left title + right subtitle ── */
+.lab-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+ 
+.lab-header-left {
+  display: flex;
+  flex-direction: column;
+}
+ 
+.lab-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #1a1360;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 10px 0;
+  line-height: 1.2;
+}
+ 
+.lab-underline {
+  width: 38px;
+  height: 3px;
+  background: #1a1360;
+  border-radius: 2px;
+}
+ 
+.lab-subtitle {
+  font-size: 0.97rem;
+  color: #888;
+  margin: 0;
+  align-self: center;
+  font-weight: 400;
+}
+ 
+/* ── 2x2 grid ── */
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+ 
+/* ── Each image card ── */
+.lab-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  height: 300px;
+  opacity: 0;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+ 
+.lab-card:hover {
+  transform: scale(1.02);
+}
+ 
+.lab-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(20%);
+  transition: filter 0.3s ease, transform 0.4s ease;
+}
+ 
+.lab-card:hover .lab-card-img {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+ 
+/* Dark gradient overlay */
+.lab-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 8, 30, 0.82) 0%,
+    rgba(10, 8, 30, 0.3) 55%,
+    rgba(10, 8, 30, 0.08) 100%
+  );
+  border-radius: 18px;
+}
+ 
+/* Number badge — top left white circle */
+.lab-num-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1a1360;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+ 
+/* Title + desc bottom-left */
+.lab-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+ 
+.lab-card-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.25;
+}
+ 
+.lab-card-desc {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  line-height: 1.5;
+}
+ 
+/* ── Responsive ── */
+@media (max-width: 760px) {
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+  .lab-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lab-card {
+    height: 240px;
+  }
+}

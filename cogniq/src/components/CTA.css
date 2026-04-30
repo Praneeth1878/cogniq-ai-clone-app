@@ -1,0 +1,165 @@
+.cta-section {
+  padding: 0 0 90px;
+  background: #ffffff;
+}
+ 
+/* ══════════════════════════════
+   Top Banner — full width, NO border radius
+══════════════════════════════ */
+.cta-banner {
+  background: #eceaf8;
+  padding: 28px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  opacity: 0;
+  width: 100%;
+  border-radius: 0;
+}
+ 
+.cta-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+ 
+.cta-icon-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #4b2ecf;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+ 
+.cta-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+ 
+.cta-banner-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #1a1360;
+  margin: 0;
+  line-height: 1.2;
+}
+ 
+.cta-banner-sub {
+  font-size: 0.88rem;
+  color: #666;
+  margin: 0;
+}
+ 
+/* Outline button — rounded rectangle like Image 1 */
+.cta-explore-btn {
+  border: 1.5px solid #1a1360;
+  background: transparent;
+  color: #1a1360;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 10px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  flex-shrink: 0;
+}
+ 
+.cta-explore-btn:hover {
+  background: #1a1360;
+  color: white;
+}
+ 
+/* ══════════════════════════════
+   White gap between banner and card
+══════════════════════════════ */
+.cta-gap {
+  height: 56px;
+  background: #ffffff;
+}
+ 
+/* ══════════════════════════════
+   Image card — inside container, ALL 4 corners rounded
+══════════════════════════════ */
+.cta-image-card {
+  position: relative;
+  border-radius: 20px !important;
+  overflow: hidden;
+  min-height: 370px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+ 
+.cta-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+ 
+.cta-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 8, 35, 0.60);
+  border-radius: 20px;
+}
+ 
+.cta-img-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 70px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 720px;
+}
+ 
+.cta-img-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 0;
+}
+ 
+.cta-img-sub {
+  font-size: 0.97rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.65;
+  margin: 0;
+  max-width: 520px;
+}
+ 
+.cta-img-btn {
+  margin-top: 8px;
+  font-size: 0.97rem !important;
+  padding: 14px 36px !important;
+  border-radius: 10px !important;
+  box-shadow: 0 6px 24px rgba(108, 63, 245, 0.45) !important;
+}
+ 
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .cta-banner {
+    padding: 22px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .cta-image-card { min-height: 280px; }
+  .cta-img-content { padding: 40px 20px; }
+}
